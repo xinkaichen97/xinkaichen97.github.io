@@ -1,23 +1,73 @@
-/* White & Gold Theme */
+/* Ink & Terracotta Theme — cool ink neutrals with a rust accent */
 
 :root {
-  --bg: #fafaf8;
+  --bg: #f4f5f7;
   --surface: #ffffff;
-  --gold: #c8952a;
-  --gold-dim: rgba(200, 149, 42, 0.2);
-  --gold-glow: 0 6px 24px rgba(200, 149, 42, 0.18);
-  --text-primary: #1a1a1a;
-  --text-secondary: #555555;
-  --text-muted: #999999;
-  --border: #e8e3d8;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
-  --shadow-md: 0 8px 32px rgba(0,0,0,0.09);
+  --accent: #b2472c;
+  --accent-dim: rgba(178, 71, 44, 0.22);
+  --accent-soft: rgba(178, 71, 44, 0.07);
+  --accent-text: #8c3420;
+  --accent-glow: 0 6px 24px rgba(178, 71, 44, 0.16);
+  --text-primary: #1b1d22;
+  --text-secondary: #4d5159;
+  --text-muted: #767b84;
+  --border: #e4e6ea;
+  --shadow-sm: 0 1px 4px rgba(20,24,33,0.06);
+  --shadow-md: 0 8px 32px rgba(20,24,33,0.08);
   --radius: 12px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Dark mode: follows the system unless the visitor picked a theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --bg: #0e1015;
+  --surface: #161920;
+  --accent: #ec8462;
+  --accent-dim: rgba(236, 132, 98, 0.3);
+  --accent-soft: rgba(236, 132, 98, 0.12);
+  --accent-text: #f2a487;
+  --accent-glow: 0 6px 24px rgba(236, 132, 98, 0.22);
+  --text-primary: #e8e9ec;
+  --text-secondary: #a7abb3;
+  --text-muted: #7c818b;
+  --border: #272b34;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+  color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1015;
+  --surface: #161920;
+  --accent: #ec8462;
+  --accent-dim: rgba(236, 132, 98, 0.3);
+  --accent-soft: rgba(236, 132, 98, 0.12);
+  --accent-text: #f2a487;
+  --accent-glow: 0 6px 24px rgba(236, 132, 98, 0.22);
+  --text-primary: #e8e9ec;
+  --text-secondary: #a7abb3;
+  --text-muted: #7c818b;
+  --border: #272b34;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+/* Bootstrap 3 sets html to 10px, which shrinks every rem — restore 16px */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--accent-dim);
+}
+
 body {
   background: var(--bg);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   font-family: 'Inter', 'Open Sans', system-ui, sans-serif;
   font-size: 16px;
   color: var(--text-primary);
@@ -73,7 +123,7 @@ body {
 .navbar-default .navbar-nav > li > a {
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 1.55rem;
+  font-size: 1.05rem;
   letter-spacing: 0.01em;
   transition: color 0.25s var(--ease);
   padding: 6px 16px;
@@ -81,14 +131,14 @@ body {
 }
 
 .navbar-default .navbar-nav > li > a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .navbar-default .navbar-nav > li.active > a,
 .navbar-default .navbar-nav > li.active > a:hover,
 .navbar-default .navbar-nav > li.active > a:focus {
   background: transparent;
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -96,21 +146,30 @@ body {
   font-family: 'Playfair Display', 'Inter', serif;
   color: var(--text-primary) !important;
   font-weight: 700;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   letter-spacing: -0.01em;
   padding-left: 0;
   transition: color 0.25s var(--ease);
 }
 
 .navbar-brand:hover {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
 }
 
 /* ── Hero title ──────────────────────────────── */
 
+/* style.css adds a 10em top margin and caps content at 60% width */
+.hero-container {
+  margin: 0 0 2em 0;
+}
+
+.hero-content {
+  width: 100%;
+}
+
 .hero-content h1 {
   font-family: 'Playfair Display', 'Inter', serif;
-  font-size: 3.8rem;
+  font-size: 3.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -127,8 +186,8 @@ body {
 }
 
 .bio-content .intro-plain {
-  font-size: 1.5rem;
-  margin-bottom: 48px;
+  font-size: 1.2rem;
+  margin: 0 0 48px 0;
   text-align: center;
   font-style: italic;
   color: var(--text-secondary);
@@ -152,27 +211,42 @@ body {
   transform: none;
 }
 
-/* Section subheadings */
+/* Section labels — small accent caps with a short rule */
 .section-heading {
-  font-family: 'Playfair Display', 'Inter', serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-  margin-top: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading::before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.page-section-heading {
+  margin-top: 56px;
+  margin-bottom: 20px;
 }
 
 .bio-section p {
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   line-height: 1.85;
   color: var(--text-secondary);
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .closing-text {
-  font-size: 1.35rem;
-  margin-top: 48px;
+  font-size: 1.1rem;
+  margin: 48px 0 0 0;
   text-align: center;
   font-style: italic;
   color: var(--text-muted);
@@ -182,71 +256,22 @@ body {
 
 .bio-content a,
 .hero-content a {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
   text-decoration: none;
   transition: opacity 0.2s var(--ease);
 }
 
 .bio-content a:hover,
 .hero-content a:hover {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
   opacity: 0.7;
   text-decoration: none;
-}
-
-/* Prevent link hover opacity bleeding onto buttons */
-.hero-buttons a,
-.hero-buttons a:hover,
-.hero-buttons a:focus,
-.hero-buttons a:active {
-  color: inherit !important;
-  opacity: 1 !important;
-  text-decoration: none;
-}
-
-/* ── Buttons ─────────────────────────────────── */
-
-.hero-buttons {
-  margin-top: 52px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-.hero-buttons .btn {
-  transition: all 0.25s var(--ease);
-  border-radius: 8px;
-  padding: 12px 28px;
-  font-weight: 500;
-  font-size: 1.05rem;
-  background: transparent;
-  border: 1.5px solid var(--gold);
-  color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hero-buttons .btn:hover,
-.hero-buttons .btn:focus,
-.hero-buttons .btn:active {
-  background: var(--gold) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--gold) !important;
-  transform: translateY(-3px);
-  box-shadow: var(--gold-glow);
-  outline: none;
-}
-
-.hero-buttons .btn i {
-  font-size: 1.1em;
 }
 
 /* ── Work / Projects page ────────────────────── */
 
 .hero-content > .intro-plain {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   margin-bottom: 44px;
   color: var(--text-secondary);
   line-height: 1.78;
@@ -267,28 +292,30 @@ body {
 .work-section:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: var(--gold-dim);
+  border-color: var(--accent-dim);
 }
 
 .work-title {
   font-family: 'Playfair Display', 'Inter', serif;
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  margin-bottom: 6px;
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 8px;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 .work-date {
   color: var(--text-muted);
-  margin-bottom: 20px;
-  font-size: 1.1rem;
+  margin: 0 0 20px 0 !important;
+  font-size: 0.95rem;
 }
 
 .work-section p {
-  font-size: 1.3rem;
+  font-size: 1.075rem;
   line-height: 1.82;
-  margin-bottom: 14px;
+  margin: 0 0 14px 0;
   color: var(--text-secondary);
 }
 
@@ -296,25 +323,25 @@ body {
   margin-bottom: 0;
 }
 
-/* Gold links inside work cards — !important to override Bootstrap's default blue */
+/* Accent links inside work cards — !important to override Bootstrap's default blue */
 .work-section a {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
   text-decoration: none;
   transition: opacity 0.2s var(--ease);
 }
 
 .work-section a:hover {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
   opacity: 0.7;
   text-decoration: none;
 }
 
 .work-title a {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
 }
 
 .work-title a:hover {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
   opacity: 0.7;
 }
 
@@ -331,23 +358,219 @@ body {
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
-  border: 3px solid var(--gold-dim);
-  box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--gold-dim), var(--shadow-md);
+  border: 3px solid var(--accent-dim);
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--accent-dim), var(--shadow-md);
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .profile-photo:hover {
   transform: scale(1.04);
-  box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--gold), var(--gold-glow);
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--accent), var(--accent-glow);
+}
+
+/* ── Tech tags ───────────────────────────────── */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 20px 0;
+}
+
+.tag {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-dim);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+/* ── Featured project ────────────────────────── */
+
+.work-section.featured {
+  border-left: 3px solid var(--accent);
+}
+
+.featured-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ── Highlight stats (Work) ──────────────────── */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 4px 0 24px 0;
+}
+
+.stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Timeline (Work) ─────────────────────────── */
+
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline > .work-section {
+  position: relative;
+}
+
+.timeline > .work-section::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 38px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+/* ── Publications ────────────────────────────── */
+
+.pub {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pub:last-child {
+  border-bottom: none;
+}
+
+.pub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 0 0 6px 0 !important;
+}
+
+.pub-venue {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 0 0 6px 0 !important;
+}
+
+.pub-links {
+  font-size: 0.95rem;
+  margin: 0 !important;
+}
+
+.pub-links a + a {
+  margin-left: 16px;
+}
+
+/* ── Theme toggle ────────────────────────────── */
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  margin: 1px 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  outline: none;
+}
+
+.theme-toggle .fa-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .fa-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .fa-sun { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .fa-moon { display: none; }
+}
+
+/* Mobile menu button follows the theme */
+.navbar-default .navbar-toggle {
+  border-color: var(--border);
+}
+
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus {
+  background: var(--accent-soft);
+}
+
+.navbar-default .navbar-toggle .icon-bar {
+  background-color: var(--text-secondary);
+}
+
+.navbar-default .navbar-collapse {
+  border-color: var(--border);
+}
+
+.work-aside {
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 /* ── Footer ──────────────────────────────────── */
 
 .site-footer {
-  background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 28px 0;
-  margin-top: 48px;
+  padding: 28px 0 0 0;
+  margin-top: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .site-footer p {
@@ -362,8 +585,14 @@ body {
 }
 
 .site-footer a:hover {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  font-size: 1.35rem;
 }
 
 /* ── Responsive ──────────────────────────────── */
@@ -383,15 +612,11 @@ body {
   }
 
   .hero-content h1 {
-    font-size: 2.2rem;
-  }
-
-  .section-heading {
-    font-size: 1.4rem;
+    font-size: 2.3rem;
   }
 
   .bio-section p {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
 
   .work-title {
@@ -399,19 +624,31 @@ body {
   }
 
   .work-section p {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .work-section {
-    padding: 20px 16px;
+    padding: 22px 18px;
   }
 
-  .hero-buttons .btn {
-    padding: 10px 20px;
-    font-size: 1rem;
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline::before,
+  .timeline > .work-section::before {
+    display: none;
   }
 
   .navbar-default {
     margin-bottom: 32px;
+  }
+
+  .site-footer {
+    justify-content: center;
   }
 }

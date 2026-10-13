@@ -22,6 +22,9 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
   <!-- Styles -->
   <link rel="stylesheet" href="/css/animate.min.css">
   <link rel="stylesheet" href="/css/style.css">
@@ -49,6 +52,7 @@
                 <li><a href="/work">Work</a></li>
                 <li class="active"><a href="/projects">Projects</a></li>
                 <li><a href="https://www.xinkaiphotos.com" target="_blank">Photos</a></li>
+                <li><button type="button" class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
             </ul>
           </div>
       </div>
@@ -60,30 +64,49 @@
         <div class="hero-container">
           <div class="hero-content">
 
-            <h1 class="text-center wow fadeInDown" data-wow-duration="0.9s">Projects</h1>
+            <h1 class="text-center">Projects</h1>
 
             <div class="bio-content text-left">
               <p class="intro-plain wow fadeIn" data-wow-duration="1s" data-wow-delay="0.2s">
-                A selection of personal projects in AI agents, machine learning, and deep learning.
+                A selection of personal and research projects in AI agents, LLMs, machine learning, and deep learning.
               </p>
 
               <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+                <h4 class="work-title">Explainable Suicide Risk Detection — IEEE BigData 2026 Shared Task</h4>
+                <p class="work-date"><i>Aug 2026 – Present</i></p>
+                <div class="tags"><span class="tag">DeBERTa-v3</span><span class="tag">Transformers</span><span class="tag">Gemini</span><span class="tag">PyTorch</span></div>
+                <p>
+                  A competition entry for the IEEE BigData 2026 shared task on explainable suicide risk assessment over Reddit mental-health posts, placing 12th out of 31 teams.
+                </p>
+                <p>
+                  For risk level and evidence, a multi-task DeBERTa-v3 encoder jointly predicts a 4-class risk level and tags verbatim evidence spans, ensembled over five user-grouped folds to prevent author leakage. For the 24-label factor attribution task, few-shot Gemini runs with 5-sample self-consistency and calibrated per-label vote thresholds, with a fine-tuned DeBERTa classifier spliced in for the three categories the LLM handled worst.
+                </p>
+                <p>
+                  <a href="https://github.com/xinkaichen97/explainable-suicide-risk-detection" target="_blank">View on GitHub →</a>
+                </p>
+              </div>
+
+              <div class="work-section featured wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+                <span class="featured-label">Live demo</span>
                 <h4 class="work-title">Meet Your Shadow: An AI Agent for Self-Reflection</h4>
-                <p class="work-date"><i>Jun 2026 – Present &nbsp;·&nbsp; Google ADK, Gemini, FastAPI, MCP</i></p>
+                <p class="work-date"><i>Jun 2026 – Present</i></p>
+                <div class="tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">FastAPI</span><span class="tag">MCP</span></div>
                 <p>
                   A quiet AI agent for the parts of you that rarely get asked. Users answer 16 Likert-scale questions, and the system detects tension between paired responses — what someone says about themselves versus what they say about others — then asks clarifying follow-ups and generates a personalized psychological narrative grounded in Jungian concepts.
                 </p>
                 <p>
-                  Built with Google ADK as a multi-agent system: an Analyst agent performs deterministic scoring, a Follow-Up agent manages clarifying questions, an Interpreter agent grounds narratives in psychology via MCP, and a Companion agent handles conversational continuity. Crisis detection runs as plain Python before any LLM call, keeping safety-critical paths independent of model inference. Check out the demo <a href="https://www.youtube.com/watch?v=XI6WVBIIGuo/" target="_blank">here</a>.
+                  Built with Google ADK as a multi-agent system: an Analyst agent performs deterministic scoring, a Follow-Up agent manages clarifying questions, an Interpreter agent grounds narratives in psychology via MCP, and a Companion agent handles conversational continuity. Crisis detection runs as plain Python before any LLM call, keeping safety-critical paths independent of model inference. Check out the demo <a href="https://www.youtube.com/watch?v=XI6WVBIIGuo" target="_blank">here</a>.
                 </p>
                 <p>
+                  <a href="https://shadow-agent-887841120412.us-east1.run.app/app" target="_blank">Try it live →</a> &nbsp;&nbsp;
                   <a href="https://github.com/xinkaichen97/meet-your-shadow" target="_blank">View on GitHub →</a>
                 </p>
               </div>
 
               <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
                 <h4 class="work-title">Agent Skills: Custom Skills for AI Coding Agents</h4>
-                <p class="work-date"><i>May 2026 – Present &nbsp;·&nbsp; Claude Code, Markdown</i></p>
+                <p class="work-date"><i>May 2026 – Present</i></p>
+                <div class="tags"><span class="tag">Claude Code</span><span class="tag">Markdown</span></div>
                 <p>
                   A growing collection of custom skills for Claude Code and other AI coding agents. Skills are markdown files that encode domain expertise and best practices, letting agents tackle specialized tasks with the same quality as an experienced practitioner — without repeating instructions every session.
                 </p>
@@ -97,7 +120,8 @@
 
               <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.2s">
                 <h4 class="work-title">Cerberus: Real-Time Fraud Detection Streaming Pipeline</h4>
-                <p class="work-date"><i>Dec 2025 - Feb 2026 &nbsp;·&nbsp; Kafka, Feast, Redis, FastAPI, XGBoost, Docker</i></p>
+                <p class="work-date"><i>Dec 2025 - Feb 2026</i></p>
+                <div class="tags"><span class="tag">Kafka</span><span class="tag">Feast</span><span class="tag">Redis</span><span class="tag">FastAPI</span><span class="tag">XGBoost</span><span class="tag">Docker</span></div>
                 <p>
                   A production-grade streaming fraud detection system that classifies financial transactions in real time with sub-10ms latency. The pipeline uses Apache Kafka for event streaming, Feast for centralized feature store management with online/offline consistency across Redis and PostgreSQL, and XGBoost for fraud classification — achieving 4–6ms feature retrieval and 8–12ms end-to-end prediction at 100+ transactions per second.
                 </p>
@@ -111,7 +135,8 @@
 
               <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
                 <h4 class="work-title">MacroForge Agent: AI-Powered Meal Planning</h4>
-                <p class="work-date"><i>Oct 2025 – Nov 2025 &nbsp;·&nbsp; Google ADK, Gemini, GCP, Vertex AI</i></p>
+                <p class="work-date"><i>Oct 2025 – Nov 2025</i></p>
+                <div class="tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">GCP</span><span class="tag">Vertex AI</span></div>
                 <p>
                   A multi-agent system built with Google Agent Development Kit (ADK) and Gemini 2.5 that helps bodybuilders and fitness enthusiasts optimize their nutrition. A MacroForgeAgent orchestrator delegates to four specialized agents (RecipeGenerator, MacroCalculator, SubstitutionExpert, ShoppingListAgent) that create macro-targeted recipes, calculate precise nutritional values, suggest ingredient substitutions, and generate organized shopping lists with meal prep guidance.
                 </p>
@@ -120,23 +145,27 @@
                 </p>
               </div>
 
-              <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.4s">
+              <div class="work-section featured wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.4s">
+                <span class="featured-label">Published book</span>
                 <h4 class="work-title">YouShen: Limerick Poetry Generation with GPT-2</h4>
-                <p class="work-date"><i>CMU 11-785 Introduction to Deep Learning &nbsp;·&nbsp; GPT-2, PyTorch</i></p>
+                <p class="work-date"><i>CMU 11-785 Introduction to Deep Learning</i></p>
+                <div class="tags"><span class="tag">GPT-2</span><span class="tag">PyTorch</span></div>
                 <p>
-                  A deep learning project that generates limericks — five-line poems with AABBA rhyme structure. Fine-tuned GPT-2 117M on a corpus of ~90,000 limericks, achieving coherent and creative outputs. The project includes custom evaluation metrics for rhyming quality and an interactive Turing-test website where human judges tried to distinguish AI-generated limericks from human-written ones — the model's poems fooled judges 11% of the time.
+                  A deep learning project that generates limericks — five-line poems with AABBA rhyme structure. Fine-tuned GPT-2 117M on a corpus of ~90,000 limericks, achieving coherent and creative outputs. The project includes custom evaluation metrics for rhyming quality and an interactive Turing-test website where human judges tried to distinguish AI-generated limericks from human-written ones — the model's poems fooled judges 16% of the time.
                 </p>
                 <p>
                   We published a selection of the model's best output as <a href="https://a.co/d/02ezvI8r" target="_blank">the world's first AI-generated poetry collection</a> on Amazon, bringing the project from a class assignment to a real, physical book.
                 </p>
                 <p>
+                  <a href="https://a.co/d/02ezvI8r" target="_blank">Get the book on Amazon →</a> &nbsp;&nbsp;
                   <a href="https://github.com/mfogelson/11-785_project" target="_blank">View on GitHub →</a>
                 </p>
               </div>
 
               <div class="work-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.5s">
                 <h4 class="work-title">Song Hotness Classification on the Million Song Dataset</h4>
-                <p class="work-date"><i>CMU 10-605 Machine Learning with Large Datasets &nbsp;·&nbsp; PySpark, AWS EMR, S3, scikit-learn</i></p>
+                <p class="work-date"><i>CMU 10-605 Machine Learning with Large Datasets</i></p>
+                <div class="tags"><span class="tag">PySpark</span><span class="tag">AWS EMR</span><span class="tag">S3</span><span class="tag">scikit-learn</span></div>
                 <p>
                   A data-driven framework to predict whether a song will be popular from metadata alone — artist, tempo, duration, and other audio features — and to identify which features drive that popularity. Built on the 280GB <a href="http://millionsongdataset.com/" target="_blank">Million Song Dataset</a> (1M songs, 55 features), with a pipeline transforming raw HDF5 files into a cleaned, structured dataset of 345,843 tracks via AWS EC2 and S3.
                 </p>
@@ -150,27 +179,6 @@
 
             </div>
 
-            <div class="hero-buttons wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
-                <a href="https://instagram.com/xinkai.photos" target="_blank">
-                  <button class="btn btn-default btn-lg">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span>Instagram</span>
-                  </button>
-                </a>
-                <a href="https://github.com/xinkaichen97" target="_blank">
-                  <button class="btn btn-default btn-lg">
-                    <i class="fa-brands fa-github"></i>
-                    <span>Github</span>
-                  </button>
-                </a>
-                <a href="https://www.linkedin.com/in/xinkai-chen/" target="_blank">
-                  <button class="btn btn-default btn-lg">
-                    <i class="fa-brands fa-linkedin"></i>
-                    <span>LinkedIn</span>
-                  </button>
-                </a>
-            </div>
-
           </div>
         </div>
       </div>
@@ -178,10 +186,11 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="row">
-        <p class="text-muted text-center"><a href="/">© 2026 Xinkai Chen</a></p>
-      </div>
+    <p><a href="/">© 2026 Xinkai Chen</a></p>
+    <div class="social-links">
+      <a href="https://github.com/xinkaichen97" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/xinkai-chen/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://instagram.com/xinkai.photos" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
     </div>
   </footer>
 
@@ -193,15 +202,6 @@
   <script src="../js/wow.min.js"></script>
   <script src="../js/app.js"></script>
 
-  <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-    ga('create', 'UA-9999999-99', 'auto');
-    ga('send', 'pageview');
-  </script>
 
 </body>
 </html>
