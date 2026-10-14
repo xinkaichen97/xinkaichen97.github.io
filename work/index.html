@@ -68,7 +68,7 @@
 
             <div class="bio-content text-left">
               <p class="intro-plain wow fadeIn" data-wow-duration="1s" data-wow-delay="0.2s">
-                Over the years I've worked across Data Science, Machine Learning, Consulting, and Data Analytics —
+                Over the years I've worked across Large Language Models, Machine Learning, Data Science, and Consulting —
                 with clients in healthcare, finance, and tech. You can find my resume <a href="./Xinkai_Chen_Resume.pdf" target="_blank">here</a>.
               </p>
 
@@ -89,13 +89,13 @@
                   I've been building and owning production ML and LLM systems to automate clinical prior authorization — a process that traditionally requires physicians and nurses to manually review patient records against clinical guidelines. My work spans 30+ medical guidelines and multiple business units, and has collectively saved tens of thousands of clinical hours annually.
                 </p>
                 <p>
-                  A large part of my recent focus has been on large language models. I designed a DAG-based LLM pipeline for therapy visit authorization with swappable processing nodes, Pydantic-enforced structured outputs, and robust retry logic — achieving 90% accuracy and generating around $200K in monthly savings. I also built a hybrid RAG system combining BM25 sparse retrieval with OpenAI dense embeddings via Qdrant, plus cross-encoder reranking, which cut context token usage by 40% while improving clinical document search quality. 
+                  A large part of my recent focus has been on large language models. I designed a DAG-based LLM pipeline with swappable processing nodes, Pydantic-enforced structured outputs, and robust retry logic, first deployed for therapy visit authorization, where it achieves 90% accuracy and generates around $200K in monthly savings. At its core is a hybrid <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">RAG</a> system combining <a href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank">BM25</a> sparse retrieval with OpenAI dense embeddings via <a href="https://qdrant.tech/" target="_blank">Qdrant</a>, plus cross-encoder reranking, which cut context token usage by 40% while improving clinical document search quality. The core pipeline is now used by multiple workstreams.
                 </p>
                 <p>
-                  I also built a production-grade vision-language model (VLM) pipeline that extracts behavioral assessment scores from 10,000+ clinical charts at 99% accuracy, cutting latency by 90%. Its outputs now serve as core quality metrics for downstream anomaly detection.
+                  I also built a production-grade vision-language model (VLM) pipeline powered by GPT-5.4 that extracts behavioral assessment scores from 500K+ clinical documents, reaching 95–99% accuracy across six different assessments and cutting latency by 90%. The pipeline handles image resizing, request batching, and smart retries that adapt to API rate limits. Its outputs now serve as core quality metrics for downstream anomaly detection.
                 </p>
                 <p>
-                  Alongside the LLM work, I've trained and maintained LightGBM models across 15+ guidelines, tuning decision thresholds against target false-positive rates and applying SHAP values for clinical explainability — enabling 30% of cases to be automatically approved and saving roughly $100K per month. This work eventually led to a US patent (<a href="https://patents.google.com/patent/US12293835B1" target="_blank">US 12293835 B1</a>) for a novel AI-based authorization automation system, and a second patent application is currently being filed. I also built clinical NLP pipelines using UmlsBERT and CODER embeddings with spaCy and Stanza for named entity recognition, extracting structured medical facts from free-text clinical notes at 85% precision.
+                  Alongside the LLM work, I've trained and maintained <a href="https://lightgbm.readthedocs.io/" target="_blank">LightGBM</a> models across 15+ guidelines, tuning decision thresholds against target false-positive rates and applying SHAP values for clinical explainability — enabling 30% of cases to be automatically approved and saving roughly $100K per month. This work eventually led to a US patent (<a href="https://patents.google.com/patent/US12293835B1" target="_blank">US 12293835 B1</a>) for a novel AI-based authorization automation system, and a second patent application is currently being filed. I also built clinical NLP pipelines using UmlsBERT and <a href="https://github.com/GanjinZero/CODER" target="_blank">CODER</a> embeddings with spaCy and Stanza for named entity recognition, extracting structured medical facts from free-text clinical notes at 85% precision.
                 </p>
                 <p>
                   On the engineering and team side, I contributed to the MLOps foundation by building pip-installable internal packages with UV and Poetry, integrating GitLab CI/CD pipelines for linting, testing, and deployment, and cutting release cycle time by 50%. I also led a pod of six data scientists, architecting a scalable, reusable codebase that could be rapidly adapted across new clinical guidelines — driving over 25 model deployments in five months.
@@ -106,10 +106,10 @@
                 <h4 class="work-title">Machine Learning Consultant — <a href="https://www.hamiltonianusa.com/" target="_blank">Hamiltonian Systems, Inc.</a></h4>
                 <p class="work-date"><i>June 2020 – December 2020 &nbsp;·&nbsp; Pittsburgh, PA</i></p>
                 <p>
-                  I built machine learning models to predict weekly transaction quantities and annual transaction occurrences, using Keras and TensorFlow to construct neural networks trained on historical usage data, achieving over 70% accuracy. I also led a team of five to build inventory lifecycle prediction models using Random Forest and XGBoost on 440K+ transactions, reducing forecast error by 22% over baseline.
+                  I built machine learning models to predict weekly transaction quantities and annual transaction occurrences, using Keras and <a href="https://www.tensorflow.org/" target="_blank">TensorFlow</a> to construct neural networks trained on historical usage data, achieving over 70% accuracy. I also led a team of five to build inventory lifecycle prediction models using Random Forest and XGBoost on 440K+ transactions, reducing forecast error by 22% over baseline.
                 </p>
                 <p>
-                  After the models were ready, I designed a multithreaded Flask API to orchestrate ML model training and inference pipelines with async task management and cloud deployment via REST endpoints — reducing manual engineering workload by 90% and making the entire pipeline accessible with a single button click.
+                  After the models were ready, I designed a multithreaded <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a> API to orchestrate ML model training and inference pipelines with async task management and cloud deployment via REST endpoints — reducing manual engineering workload by 90% and making the entire pipeline accessible with a single button click.
                 </p>
               </div>
 
@@ -117,7 +117,7 @@
                 <h4 class="work-title">Research Assistant — <a href="https://www.heinz.cmu.edu/" target="_blank">Heinz College, Carnegie Mellon University</a></h4>
                 <p class="work-date"><i>March 2020 – May 2020 &nbsp;·&nbsp; Pittsburgh, PA</i></p>
                 <p>
-                  As a Research Assistant at Carnegie Mellon University, I collaborated with <a href="https://www.linkedin.com/in/david-min-heng-wang-2672ba56/" target="_blank">David Wang</a> on Hope Hurts: How High Expectations on Special Days Disappoint Yelp Users (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3891195" target="_blank">SSRN</a>). The research investigated how elevated expectations around special occasions — birthdays, anniversaries, holidays — shape the way people experience and review restaurants.
+                  As a Research Assistant at Carnegie Mellon University, I collaborated with <a href="https://www.linkedin.com/in/david-min-heng-wang-2672ba56/" target="_blank">Min-heng Wang</a> on <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3891195" target="_blank">Hope Hurts: How High Expectations on Special Days Disappoint Yelp Users</a>. The research investigated how elevated expectations around special occasions — birthdays, anniversaries, holidays — shape the way people experience and review restaurants.
                 </p>
                 <p>
                   To answer that question, I analyzed 163,000 Yelp reviews using Structural Topic Modeling in R to uncover latent sentiment patterns and topic clusters. I then applied regression analysis alongside Propensity Score Matching to control for selection bias and estimate the effect of special-day dining on user satisfaction scores.
@@ -141,7 +141,7 @@
 
               </div><!-- .timeline -->
 
-              <h3 class="section-heading page-section-heading">Publications &amp; Patents</h3>
+              <h3 class="section-heading page-section-heading">Publications</h3>
 
               <div class="pub wow fadeInUp" data-wow-duration="0.8s">
                 <p class="pub-title">Structure vs. Chain-of-Thought: Evaluating LLM Criteria Extraction for Depression Severity</p>
@@ -150,15 +150,22 @@
               </div>
 
               <div class="pub wow fadeInUp" data-wow-duration="0.8s">
+                <p class="pub-title">Hope Hurts: How High Expectations on Special Days Disappoint Yelp Users</p>
+                <p class="pub-venue">Research assistance with Min-heng Wang &nbsp;·&nbsp; Carnegie Mellon University &nbsp;·&nbsp; SSRN</p>
+                <p class="pub-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3891195" target="_blank">SSRN</a></p>
+              </div>
+
+              <h3 class="section-heading page-section-heading">Patents</h3>
+
+              <div class="pub wow fadeInUp" data-wow-duration="0.8s">
                 <p class="pub-title">Systems and Methods for Authorization Automation Using Artificial Intelligence</p>
                 <p class="pub-venue">US Patent 12293835 B1 &nbsp;·&nbsp; Elevance Health</p>
                 <p class="pub-links"><a href="https://patents.google.com/patent/US12293835B1" target="_blank">Google Patents</a></p>
               </div>
 
               <div class="pub wow fadeInUp" data-wow-duration="0.8s">
-                <p class="pub-title">Hope Hurts: How High Expectations on Special Days Disappoint Yelp Users</p>
-                <p class="pub-venue">Research assistance with David Wang &nbsp;·&nbsp; Carnegie Mellon University &nbsp;·&nbsp; SSRN</p>
-                <p class="pub-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3891195" target="_blank">SSRN</a></p>
+                <p class="pub-title">Systems and Methods for Automatically Configuring a Workflow File from Policy Text in Natural Language</p>
+                <p class="pub-venue">Filing in progress &nbsp;·&nbsp; Elevance Health</p>
               </div>
 
             </div>
