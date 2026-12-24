@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Series</title>
+<meta name="description" content="An iOS app that frames your life as a TV series. Each birthday starts a new season, each week is an episode.">
+<style>
+  :root {
+    --bg: #14161b; --card: #1b1e25; --text: #e8e9ec;
+    --muted: #9aa0ab; --rule: #2a2e37; --accent: #28b563;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f6f4; --card: #ffffff; --text: #1b1e25;
+      --muted: #6b7280; --rule: #e4e4e1; --accent: #176a3b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  .mark {
+    display: grid; grid-template-columns: repeat(3, 16px);
+    grid-auto-rows: 16px; gap: 3px; margin-bottom: 1.75rem;
+  }
+  .mark i { border-radius: 3px; display: block; }
+  h1 { font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 0.5rem; }
+  .tagline { color: var(--muted); font-size: 1.05rem; margin: 0 0 3rem; }
+  h2 {
+    font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--muted); margin: 2.75rem 0 0.75rem;
+  }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+  li { margin-bottom: 0.45rem; }
+  .callout {
+    background: var(--card); border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent); border-radius: 8px;
+    padding: 1.1rem 1.25rem; margin: 0 0 1rem;
+  }
+  .callout p { margin: 0; }
+  .bands { display: flex; gap: 4px; margin: 0 0 1.25rem; }
+  .bands i { height: 8px; flex: 1; border-radius: 2px; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 0.875rem;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="mark" aria-hidden="true">
+    <i style="background:#186a3b"></i><i style="background:#28b563"></i><i style="background:#f4d03f"></i>
+    <i style="background:#28b563"></i><i style="background:#f4d03f"></i><i style="background:#ff9800"></i>
+    <i style="background:#f4d03f"></i><i style="background:#ff9800"></i><i style="background:#e74c3c"></i>
+  </div>
+
+  <h1>Life Series</h1>
+  <p class="tagline">Your life, as a TV series. Each birthday starts a new season. Each week is an episode.</p>
+
+  <div class="bands" aria-hidden="true">
+    <i style="background:#05119c"></i><i style="background:#1da1f2"></i><i style="background:#186a3b"></i>
+    <i style="background:#28b563"></i><i style="background:#f4d03f"></i><i style="background:#ff9800"></i>
+    <i style="background:#e74c3c"></i><i style="background:#633974"></i>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Each evening the app asks five short questions — energy, mood, connection, meaning, and whether the day was worth rewatching. Twenty seconds, and the day gets a score out of ten.</p>
+  <ul>
+    <li>Seven days average into an <strong>episode</strong></li>
+    <li>A year of episodes makes a <strong>season</strong>, opening on your birthday</li>
+    <li>Scores are coloured on a familiar rating scale, navy down to purple</li>
+    <li>Add a note to any day; look back at any episode of any season</li>
+    <li>Share a season card, or export everything as plain JSON</li>
+  </ul>
+  <p>Available in English and Simplified Chinese.</p>
+
+  <h2>Privacy</h2>
+  <div class="callout">
+    <p>Life Series has no servers, no accounts, no analytics and no advertising. It makes no network requests at all — everything you write stays on your device. <a href="privacy/">Read the privacy policy</a>.</p>
+  </div>
+
+  <h2>Beta</h2>
+  <p>Life Series is in private beta on TestFlight. If you'd like an invite, email the address below and I'll send you a link.</p>
+
+  <h2>Support</h2>
+  <p>Questions, bugs, or feature ideas: <a href="mailto:xinkaichen97@gmail.com">xinkaichen97@gmail.com</a></p>
+
+  <footer>
+    An independent app by <a href="/">Xinkai Chen</a>. Not affiliated with IMDb, Apple, or any rating service.
+  </footer>
+
+</main>
+</body>
+</html>
