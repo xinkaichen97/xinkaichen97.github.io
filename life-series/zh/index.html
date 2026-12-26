@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Series</title>
+<meta name="description" content="把人生当作一部剧的 iOS 应用。每个生日开启新的一季，每一周是一集。">
+<link rel="alternate" hreflang="en" href="https://www.xinkaichen.me/life-series/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.xinkaichen.me/life-series/zh/">
+<style>
+  :root {
+    --bg: #14161b; --card: #1b1e25; --text: #e8e9ec;
+    --muted: #9aa0ab; --rule: #2a2e37; --accent: #28b563;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f6f4; --card: #ffffff; --text: #1b1e25;
+      --muted: #6b7280; --rule: #e4e4e1; --accent: #176a3b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  .mark {
+    display: grid; grid-template-columns: repeat(3, 16px);
+    grid-auto-rows: 16px; gap: 3px; margin-bottom: 1.75rem;
+  }
+  .mark i { border-radius: 3px; display: block; }
+  h1 { font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 0.5rem; }
+  .tagline { color: var(--muted); font-size: 1.05rem; margin: 0 0 3rem; }
+  h2 {
+    font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--muted); margin: 2.75rem 0 0.75rem;
+  }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+  li { margin-bottom: 0.45rem; }
+  .callout {
+    background: var(--card); border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent); border-radius: 8px;
+    padding: 1.1rem 1.25rem; margin: 0 0 1rem;
+  }
+  .callout p { margin: 0; }
+  .bands { display: flex; gap: 4px; margin: 0 0 1.25rem; }
+  .bands i { height: 8px; flex: 1; border-radius: 2px; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 0.875rem;
+  }
+  a { color: var(--accent); }
+  .lang { float: right; font-size: 0.875rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <a class="lang" href="../" lang="en" hreflang="en">English</a>
+
+  <div class="mark" aria-hidden="true">
+    <i style="background:#186a3b"></i><i style="background:#28b563"></i><i style="background:#f4d03f"></i>
+    <i style="background:#28b563"></i><i style="background:#f4d03f"></i><i style="background:#ff9800"></i>
+    <i style="background:#f4d03f"></i><i style="background:#ff9800"></i><i style="background:#e74c3c"></i>
+  </div>
+
+  <h1>Life Series</h1>
+  <p class="tagline">你的人生，是一部剧。每个生日开启新的一季，每一周是一集。</p>
+
+  <div class="bands" aria-hidden="true">
+    <i style="background:#05119c"></i><i style="background:#1da1f2"></i><i style="background:#186a3b"></i>
+    <i style="background:#28b563"></i><i style="background:#f4d03f"></i><i style="background:#ff9800"></i>
+    <i style="background:#e74c3c"></i><i style="background:#633974"></i>
+  </div>
+
+  <h2>如何使用</h2>
+  <p>每天晚上，回答 5 个简短的问题：精力、心情、与人的联系、有意义的事，以及这一天值不值得回放。只要 20 秒，这一天就有了满分十分的评分。</p>
+  <ul>
+    <li>七天的平均分，就是<strong>一集</strong>的评分</li>
+    <li>一年的剧集组成<strong>一季</strong>，在你生日那天首播</li>
+    <li>评分用颜色区分，从最高的深蓝到最低的紫色</li>
+    <li>可以为任何一天写备注，也可以回看任何一季的任何一集</li>
+    <li>分享一季的卡片，或将全部记录导出为 JSON 文件</li>
+  </ul>
+  <p>支持简体中文和英文。</p>
+
+  <h2>隐私</h2>
+  <div class="callout">
+    <p>Life Series 没有服务器，无需账号，没有数据分析，也没有广告。它不发起任何网络请求，你写下的一切都保存在你的设备上。<a href="../privacy/">阅读隐私政策（英文）</a>。</p>
+  </div>
+
+  <h2>下载</h2>
+  <p>即将登陆 App Store。</p>
+
+  <h2>支持</h2>
+  <p>有问题、发现错误或有功能建议，请发邮件至：<a href="mailto:xinkaichen1997@gmail.com">xinkaichen1997@gmail.com</a></p>
+
+  <footer>
+    由 <a href="/">Xinkai Chen</a> 独立开发，与 IMDb、Apple 或任何评分服务均无关联。
+  </footer>
+
+</main>
+</body>
+</html>
