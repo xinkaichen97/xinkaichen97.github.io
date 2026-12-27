@@ -16,4 +16,13 @@
     });
   }
 
+  // Language switch (home page only)
+  var langToggle = document.querySelector('.lang-toggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', function () {
+      root.lang = root.lang === 'zh-Hans' ? 'en' : 'zh-Hans';
+      try { localStorage.setItem('lang', root.lang); } catch (e) {}
+    });
+  }
+
 })();

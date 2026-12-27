@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en">
 <head>
 
   <!-- Meta -->
@@ -24,6 +25,9 @@
 
   <!-- Apply saved theme before paint to avoid a flash -->
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+  <!-- Same for the saved language -->
+  <script>try{if(localStorage.getItem('lang')==='zh-Hans')document.documentElement.lang='zh-Hans'}catch(e){}</script>
 
   <!-- Styles -->
   <link rel="stylesheet" href="/css/animate.min.css">
@@ -64,16 +68,19 @@
         <div class="hero-container">
           <div class="hero-content">
 
-            <h1 class="text-center">Hi there! This is Xinkai.</h1>
+            <button type="button" class="lang-toggle" aria-label="Switch language / 切换语言"><span class="lang-en">EN</span><span class="lang-zh" lang="zh-Hans">中文</span></button>
+
+            <h1 class="text-center" lang="en">Hi there! This is Xinkai.</h1>
+            <h1 class="text-center" lang="zh-Hans">你好，我是辛楷。</h1>
 
             <div class="profile-photo-container wow fadeIn" data-wow-duration="1s" data-wow-delay="0.15s">
               <img src="/img/profile-crop.jpg" alt="Xinkai Chen" class="profile-photo">
             </div>
 
-            <div class="bio-content text-left">
+            <div class="bio-content text-left" lang="en">
 
               <p class="intro-plain wow fadeIn" data-wow-duration="1s" data-wow-delay="0.2s">
-                Thanks for stopping by! My name is Xinkai Chen, or 陳辛楷 in Chinese.
+                Thanks for stopping by! My name is Xinkai Chen, or 陈辛楷 in Chinese.
               </p>
 
               <div class="bio-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
@@ -111,6 +118,46 @@
 
               <p class="closing-text wow fadeIn" data-wow-duration="1s" data-wow-delay="0.3s">
                 That'd be all, I won't go into details in case you know too much about me :D
+              </p>
+
+            </div>
+
+            <div class="bio-content text-left" lang="zh-Hans">
+
+              <p class="intro-plain wow fadeIn" data-wow-duration="1s" data-wow-delay="0.2s">
+                谢谢你来到我的主页！我叫陈辛楷，英文名是 Xinkai Chen。
+              </p>
+
+              <div class="bio-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+                <h3 class="section-heading">目前工作</h3>
+                <p>
+                  我现在住在美丽的风城芝加哥，在 <a href="https://www.elevancehealth.com/" target="_blank">Elevance Health</a> 担任数据科学家，希望用自己在人工智能和机器学习方面的所学，让医疗变得更便捷、更美好。
+                </p>
+              </div>
+
+              <div class="bio-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.15s">
+                <h3 class="section-heading">教育背景</h3>
+                <p>
+                  2020 年 12 月，我毕业于<a href="https://www.heinz.cmu.edu/" target="_blank">卡内基梅隆大学海因茨学院</a>，获得信息系统管理硕士学位（<a href="https://www.heinz.cmu.edu/programs/information-systems-management-master/" target="_blank">MISM</a>）。我爱匹兹堡。在那之前，我在<a href="https://www.fudan.edu.cn/" target="_blank">复旦大学</a>计算机科学技术学院读本科。我爱过上海。
+                </p>
+              </div>
+
+              <div class="bio-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.2s">
+                <h3 class="section-heading">关于家乡</h3>
+                <p>
+                  我在福州出生、长大，那是中国东南沿海一座美丽的城市。虽然离开已经有段时间，我始终希望能把它的美分享给全世界。我也很自豪自己是<a href="http://www.fzyz.net/" target="_blank">福州一中</a>的校友。
+                </p>
+              </div>
+
+              <div class="bio-section wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.25s">
+                <h3 class="section-heading">兴趣爱好</h3>
+                <p>
+                  我热爱摄影，因为它能留住生活中的瞬间，让我日后重温。欢迎到我的<a href="https://www.xinkaiphotos.com" target="_blank">摄影网站</a>看看！我也喜欢诗歌、文学、电影、音乐、运动、美食和旅行，喜欢一切美的事物。我的随想和诗作都发表在公众号<a href="http://mp.weixin.qq.com/mp/homepage?__biz=MzIwMDY4NDgzMQ==&hid=2&sn=61e8e93413486393751deeb9126d63d7&scene=18#wechat_redirect" target="_blank">沐語 Mizukitales</a>，欢迎<a href="/img/qrcode.jpeg" target="_blank">关注</a>！
+                </p>
+              </div>
+
+              <p class="closing-text wow fadeIn" data-wow-duration="1s" data-wow-delay="0.3s">
+                就先说到这里吧，再说下去你就知道太多了 :D
               </p>
 
             </div>

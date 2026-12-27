@@ -189,7 +189,6 @@ body {
   font-size: 1.2rem;
   margin: 0 0 48px 0;
   text-align: center;
-  font-style: italic;
   color: var(--text-secondary);
   line-height: 1.75;
 }
@@ -248,7 +247,6 @@ body {
   font-size: 1.1rem;
   margin: 48px 0 0 0;
   text-align: center;
-  font-style: italic;
   color: var(--text-muted);
 }
 
@@ -276,7 +274,6 @@ body {
   color: var(--text-secondary);
   line-height: 1.78;
   text-align: center;
-  font-style: italic;
 }
 
 .work-section {
@@ -650,5 +647,59 @@ body {
 
   .site-footer {
     justify-content: center;
+  }
+}
+
+/* ── Language switch (home page) ─────────────── */
+
+html:not([lang="zh-Hans"]) .hero-content > [lang="zh-Hans"],
+html[lang="zh-Hans"] .hero-content > [lang="en"] {
+  display: none;
+}
+
+/* Sits in the gap between the nav and the title */
+.hero-content {
+  position: relative;
+}
+
+.lang-toggle {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  display: flex;
+  padding: 3px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-muted);
+  transition: border-color 0.25s var(--ease);
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+}
+
+.lang-toggle span {
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+html:not([lang="zh-Hans"]) .lang-en,
+html[lang="zh-Hans"] .lang-zh {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* The nav gap is smaller on phones, so make room for the switch */
+@media (max-width: 768px) {
+  .lang-toggle {
+    top: -14px;
+  }
+
+  .hero-content:has(> .lang-toggle) {
+    padding-top: 36px;
   }
 }
