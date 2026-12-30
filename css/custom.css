@@ -186,10 +186,10 @@ body {
 }
 
 .bio-content .intro-plain {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin: 0 0 48px 0;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   line-height: 1.75;
 }
 
@@ -269,9 +269,9 @@ body {
 /* ── Work / Projects page ────────────────────── */
 
 .hero-content > .intro-plain {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin-bottom: 44px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   line-height: 1.78;
   text-align: center;
 }
